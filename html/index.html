@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lorem Ipsum Generator</title>
+    <style>
+        :root {
+            --bg: #0d1117;
+            --card: #161b22;
+            --border: #30363d;
+            --text: #c9d1d9;
+            --muted: #8b949e;
+            --accent: #58a6ff;
+            --accent-hover: #79c0ff;
+            --success: #3fb950;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 2rem;
+            line-height: 1.6;
+        }
+        .container { max-width: 900px; margin: 0 auto; }
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+        .subtitle {
+            color: var(--muted);
+            margin-bottom: 2rem;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 1.5rem;
+        }
+        .card h3 {
+            font-size: 1rem;
+            margin-bottom: 0.75rem;
+            color: var(--accent);
+        }
+        .card p {
+            color: var(--muted);
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+        .input-row {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+        input[type="number"] {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 0.5rem;
+            border-radius: 4px;
+            width: 80px;
+            font-size: 0.875rem;
+        }
+        button {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        button:hover { background: var(--accent-hover); }
+        .output {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 1rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            min-height: 60px;
+            white-space: pre-wrap;
+            word-break: break-word;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .success { color: var(--success); }
+        h2 {
+            font-size: 1.25rem;
+            margin: 2rem 0 1rem;
+            color: var(--text);
+        }
+        .docs {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 1.5rem;
+        }
+        .docs code {
+            background: var(--bg);
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-size: 0.875rem;
+        }
+        .docs ul { margin-left: 1.5rem; margin-top: 0.5rem; }
+        .docs li { margin-bottom: 0.25rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Lorem Ipsum Generator</h1>
+        <p class="subtitle">Generate fake text for prototyping</p>
+
+        <div class="grid">
+            <div class="card">
+                <h3>Words</h3>
+                <p>Generate random words</p>
+                <div class="input-row">
+                    <input type="number" id="wordCount" value="5" min="1">
+                    <button onclick="generate('word')">Generate</button>
+                </div>
+                <div class="output" id="wordOutput"></div>
+            </div>
+
+            <div class="card">
+                <h3>Title</h3>
+                <p>Generate a title</p>
+                <div class="input-row">
+                    <input type="number" id="titleCount" value="4" min="1">
+                    <button onclick="generate('title')">Generate</button>
+                </div>
+                <div class="output" id="titleOutput"></div>
+            </div>
+
+            <div class="card">
+                <h3>Sentence</h3>
+                <p>Generate a single sentence</p>
+                <div class="input-row">
+                    <input type="number" id="sentenceCount" value="8" min="1">
+                    <button onclick="generate('sentence')">Generate</button>
+                </div>
+                <div class="output" id="sentenceOutput"></div>
+            </div>
+
+            <div class="card">
+                <h3>Sentences</h3>
+                <p>Generate multiple sentences</p>
+                <div class="input-row">
+                    <input type="number" id="sentencesCount" value="3" min="1">
+                    <button onclick="generate('sentences')">Generate</button>
+                </div>
+                <div class="output" id="sentencesOutput"></div>
+            </div>
+
+            <div class="card">
+                <h3>Paragraph</h3>
+                <p>Generate paragraphs</p>
+                <div class="input-row">
+                    <input type="number" id="paragraphCount" value="2" min="1">
+                    <button onclick="generate('paragraph')">Generate</button>
+                </div>
+                <div class="output" id="paragraphOutput"></div>
+            </div>
+
+            <div class="card">
+                <h3>Bullet List</h3>
+                <p>Unordered list</p>
+                <div class="input-row">
+                    <input type="number" id="ulCount" value="5" min="1">
+                    <button onclick="generate('ul')">Generate</button>
+                </div>
+                <div class="output" id="ulOutput"></div>
+            </div>
+
+            <div class="card">
+                <h3>Numbered List</h3>
+                <p>Ordered list</p>
+                <div class="input-row">
+                    <input type="number" id="olCount" value="5" min="1">
+                    <button onclick="generate('ol')">Generate</button>
+                </div>
+                <div class="output" id="olOutput"></div>
+            </div>
+
+            <div class="card">
+                <h3>Blog Post</h3>
+                <p>Full blog with headings, paragraphs, lists</p>
+                <div class="input-row">
+                    <input type="number" id="blogCount" value="10" min="1">
+                    <button onclick="generate('blog')">Generate</button>
+                </div>
+                <div class="output" id="blogOutput"></div>
+            </div>
+        </div>
+
+        <h2>API Usage</h2>
+        <div class="docs">
+            <p>You can also use query parameters:</p>
+            <ul>
+                <li><code>?word=10</code> - Generate 10 words</li>
+                <li><code>?title=5</code> - Generate title with 5 words</li>
+                <li><code>?sentence=12</code> - Generate 12-word sentence</li>
+                <li><code>?sentences=5</code> - Generate 5 sentences</li>
+                <li><code>?paragraph=3</code> - Generate 3 paragraphs</li>
+                <li><code>?ul=8</code> - Generate 8 bullet items</li>
+                <li><code>?ol=8</code> - Generate 8 numbered items</li>
+                <li><code>?blog=5</code> - Generate blog with 5 sections</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+    const words = [
+        "Lorem", "ipsum", "dolor", "sit", "amet", "consectetur", "adipiscing", "elit", "Sed", "commodo",
+        "aliquam", "lectus", "at", "bibendum", "est", "Donec", "interdum", "scelerisque", "fringilla",
+        "Vivamus", "porta", "nibh", "ut", "gravida", "vitae", "vehicula", "tempus", "Curabitur", "lacus",
+        "mauris", "convallis", "non", "urna", "sed", "maximus", "tellus", "Maecenas", "sollicitudin",
+        "nunc", "et", "accumsan", "auctor", "velit", "quam", "ac", "faucibus", "Duis", "mattis", "aliquet",
+        "orci", "in", "euismod", "magna", "mollis", "vehicula", "urna", "rutrum", "odio", "id", "tortor",
+        "mauris", "Praesent", "semper", "purus", "vestibulum", "luctus", "Mauris", "posuere", "sodales",
+        "neque", "aliquet", "tristique", "libero", "viverra", "suscipit", "ex", "auctor", "dignissim",
+        "Vestibulum", "cursus", "leo", "dapibus", "ultrices", "Etiam", "imperdiet", "quis", "iaculis",
+        "pretium", "eros", "blandit", "arcu", "varius", "Nam", "mollis", "dui", "nec", "feugiat", "Ut",
+        "sapien", "hendrerit", "venenatis", "eget", "augue", "massa", "ante", "placerat", "risus",
+        "egestas", "Nam", "convallis", "feugiat", "Aenean", "sagittis", "condimentum", "tellus",
+        "eleifend", "pulvinar", "Nullam", "felis", "Proin", "tincidunt", "pharetra", "risus", "Nunc",
+        "volutpat", "odio", "lacinia", "metus", "suscipit", "efficitur", "justo", "nibh", "Cras",
+        "fermentum", "imperdiet", "ligula", "vitae", "semper", "quam", "porttitor", "nulla", "facilisi"
+    ];
+
+    const defaults = { word: 5, title: 4, sentence: 8, sentences: 3, paragraph: 2, ul: 5, ol: 5, blog: 10 };
+
+    function randomWord() { return words[Math.floor(Math.random() * words.length)]; }
+    function generateWords(n) { return Array.from({length: n}, randomWord).join(" "); }
+    function capitalize(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+    function randomPunctuation() { return [".", ".", ".", "!", "?"][Math.floor(Math.random() * 5)]; }
+
+    function stylizeWords(ws) {
+        return ws.map(w => {
+            const r = Math.floor(Math.random() * 12);
+            if (r === 0) return "**" + w + "**";
+            if (r === 1) return "*" + w + "*";
+            if (r === 2) return "***" + w + "***";
+            return w;
+        });
+    }
+
+    function generateSentence(wordCount) {
+        let ws = generateWords(wordCount).split(" ");
+        ws = stylizeWords(ws);
+        if (ws.length > 4 && Math.random() < 0.5) {
+            ws[Math.floor(Math.random() * (ws.length - 2)) + 1] += ",";
+        }
+        return capitalize(ws.join(" ")) + randomPunctuation();
+    }
+
+    function generateSentences(n) {
+        return Array.from({length: n}, () => generateSentence(Math.floor(Math.random() * 8) + 5)).join(" ");
+    }
+
+    function generateParagraph() { return generateSentences(Math.floor(Math.random() * 4) + 3); }
+    function generateParagraphs(n) { return Array.from({length: n}, generateParagraph).join("\n\n"); }
+    function generateTitle(n) { return capitalize(generateWords(n)); }
+    function generateList(n) { return Array.from({length: n}, () => generateSentence(Math.floor(Math.random() * 6) + 4)); }
+
+    function generateBlog(n) {
+        let html = `<h1>${capitalize(generateWords(Math.floor(Math.random() * 5) + 3))}</h1>\n<p>${generateSentences(5)}</p>\n`;
+        let level = 2;
+        for (let i = 0; i < n; i++) {
+            const r = Math.floor(Math.random() * 6);
+            if (r === 0) {
+                if (Math.random() < 0.33 && level < 3) level++;
+                else level = 2;
+                html += `<h${level}>${capitalize(generateWords(Math.floor(Math.random() * 5) + 3))}</h2>\n`;
+            } else if (r === 1) {
+                html += `<p>${generateParagraph()}</p>\n`;
+            } else if (r === 2) {
+                html += `<blockquote>${generateSentence(10)}</blockquote>\n`;
+            } else if (r === 3) {
+                const list = generateList(Math.floor(Math.random() * 4) + 3);
+                html += "<ul>\n" + list.map(l => `<li>${l}</li>`).join("\n") + "\n</ul>\n";
+            } else if (r === 4) {
+                const list = generateList(Math.floor(Math.random() * 4) + 3);
+                html += "<ol>\n" + list.map((l, i) => `<li>${l}</li>`).join("\n") + "\n</ol>\n";
+            } else {
+                html += `<p>${generateSentence(12)}</p>\n`;
+            }
+        }
+        html += `<h2>Conclusion</h2>\n<p>${generateParagraph()}</p>`;
+        return html;
+    }
+
+    function generate(type) {
+        const input = document.getElementById(type + "Count");
+        const count = parseInt(input.value) || defaults[type] || 5;
+        let result;
+        switch(type) {
+            case "word": result = generateWords(count); break;
+            case "title": result = generateTitle(count); break;
+            case "sentence": result = generateSentence(count); break;
+            case "sentences": result = generateSentences(count); break;
+            case "paragraph": result = generateParagraphs(count); break;
+            case "ul": result = generateList(count).map(x => "• " + x).join("\n"); break;
+            case "ol": result = generateList(count).map((x,i) => (i+1) + ". " + x).join("\n"); break;
+            case "blog": result = generateBlog(count); break;
+        }
+        document.getElementById(type + "Output").innerHTML = type === "blog" ? result : result;
+    }
+
+    // Handle URL query params
+    const params = new URLSearchParams(window.location.search);
+    for (const [key, val] of params) {
+        if (defaults[key] !== undefined) {
+            const count = parseInt(val) || defaults[key];
+            document.getElementById(key + "Count").value = count;
+            generate(key);
+        }
+    }
+    </script>
+</body>
+</html>
